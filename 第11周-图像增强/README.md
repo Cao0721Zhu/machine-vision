@@ -23,6 +23,39 @@ OpenCV 原生 `equalizeHist()` 只支持单通道。本实现用 `split()` 拆�
 
 `test_hidden.jpg` 即为 PPT 练习3的原始曝光不足照片（地铁站场景）。
 
+## 目录结构
+
+```
+第11周-图像增强/
+├── ex1_gamma.sln                        # 练习1 解决方案（gamma 矫正）
+├── ex2_histogram.sln                    # 练习2 解决方案（三通道直方图均衡）
+├── ex3_hidden.sln                       # 练习3 解决方案（找隐藏信息）
+│
+├── ex1_gamma_correction.cpp             # 练习1 源码
+├── ex2_color_histogram_equalization.cpp # 练习2 源码
+├── ex3_hidden_info.cpp                  # 练习3 源码
+│
+├── ex1_gamma/                           # 练习1 工程配置
+│   ├── ex1_gamma.vcxproj
+│   └── ex1_gamma.vcxproj.filters
+├── ex2_histogram/                       # 练习2 工程配置
+│   ├── ex2_histogram.vcxproj
+│   └── ex2_histogram.vcxproj.filters
+├── ex3_hidden/                          # 练习3 工程配置
+│   ├── ex3_hidden.vcxproj
+│   └── ex3_hidden.vcxproj.filters
+│
+├── test_normal.jpg                      # 普通测试图（练习1/2 使用）
+├── test_hidden.jpg                      # 暗部藏字图（练习3 使用，PPT 原图）
+│
+├── gen_test_image.py                    # 测试图生成脚本
+├── gen_vs_project.py                    # VS 工程生成脚本
+├── split_sln.py                         # 合并 sln 拆分为 3 个独立 sln 的脚本
+└── README.md                            # 本说明文档
+```
+
+> 三个 `.sln` 各自只含一个项目，通过 `..\xxx.cpp` 引用根目录的源码，源码与工程配置分离存放。
+
 ## 用 Visual Studio 打开（推荐）
 
 三个独立解决方案（VS2026 / MSVC v145，均已配置好 OpenCV 4.6.0）：
@@ -48,9 +81,9 @@ OpenCV 路径（在 .vcxproj 中已配置，如换机器需相应修改）：
 用 F5 在 IDE 中运行即可。若用命令行，程序在 `bin/Debug/` 下：
 
 ```bash
-bin/Debug/ex1_gamma.exe    test_normal.jpg   # 练习1
-bin/Debug/ex2_histogram.exe test_normal.jpg  # 练习2
-bin/Debug/ex3_hidden.exe    test_hidden.jpg  # 练习3（暗部藏字）
+bin/Debug/ex1_gamma.exe     test_normal.jpg   # 练习1
+bin/Debug/ex2_histogram.exe test_normal.jpg   # 练习2
+bin/Debug/ex3_hidden.exe    test_hidden.jpg   # 练习3（暗部藏字）
 ```
 
 > 说明：源文件采用 UTF-8 with BOM 编码、CRLF 换行，避免 MSVC 在中文 Windows 下出现编码报错。
