@@ -19,18 +19,38 @@ OpenCV 原生 `equalizeHist()` 只支持单通道。本实现用 `split()` 拆�
 
 ## 练习3：gamma 矫正找出隐藏信息（`ex3_hidden_info.cpp`）
 
-针对曝光不足、暗部文字不可见的图像，用 gamma 矫正（`gamma < 1`）拉伸暗部。带滑杆可动态调节 gamma（0.10~3.00，默认 0.40）以找到能看清隐藏文字的参数。
+针对曝光不足、暗部文字不可见的图像，用 gamma 矫正（`gamma < 1`）拉伸暗部。带滑杆可动态调节 gamma（0.10~3.00，默认 **0.25**——对 `test_hidden.jpg` 这张 PPT 原图，右侧“李竹 老师 …级”水印在 gamma≈0.25 时清晰显现）。
 
-## 编译与运行
+`test_hidden.jpg` 即为 PPT 练习3的原始曝光不足照片（地铁站场景）。
 
-环境：C++ + OpenCV（本机示例为 VS2015 + OpenCV 4.6.0）。
+## 用 Visual Studio 打开（推荐）
 
-1. 用 Visual Studio 新建空项目，配置 OpenCV 的包含目录、库目录与链接库。
-2. 将对应 `.cpp` 添加到项目源文件并编译。
-3. 把待处理图片放到指定路径，或将图片拖到生成的 exe 上：
+三个独立解决方案（VS2026 / MSVC v145，均已配置好 OpenCV 4.6.0）：
+
+| 双击打开 | 对应练习 | 默认测试图 |
+|---|---|---|
+| `ex1_gamma.sln` | 练习1 gamma 矫正 | `test_normal.jpg` |
+| `ex2_histogram.sln` | 练习2 三通道直方图均衡 | `test_normal.jpg` |
+| `ex3_hidden.sln` | 练习3 找隐藏信息 | `test_hidden.jpg` |
+
+1. 双击对应的 `.sln` 用 Visual Studio 打开（每个工程只含一个项目）。
+2. 选 `x64` 配置，按 **F5** 直接运行。
+3. 工作目录已设为解决方案目录，默认读取对应测试图，无需额外配置图片路径。
+
+OpenCV 路径（在 .vcxproj 中已配置，如换机器需相应修改）：
+- 包含目录：`D:\OpenCV\opencv\build\include`
+- 库目录：`D:\OpenCV\opencv\build\x64\vc15\lib`
+- 链接库：`opencv_world460d.lib`（Debug）/ `opencv_world460.lib`（Release）
+- 运行时 DLL：`opencv_world460.dll`（PostBuildEvent 自动复制到输出目录）
+
+## 命令行运行
+
+用 F5 在 IDE 中运行即可。若用命令行，程序在 `bin/Debug/` 下：
 
 ```bash
-ex1_gamma_correction.exe 你的图片.jpg
+bin/Debug/ex1_gamma.exe    test_normal.jpg   # 练习1
+bin/Debug/ex2_histogram.exe test_normal.jpg  # 练习2
+bin/Debug/ex3_hidden.exe    test_hidden.jpg  # 练习3（暗部藏字）
 ```
 
 > 说明：源文件采用 UTF-8 with BOM 编码、CRLF 换行，避免 MSVC 在中文 Windows 下出现编码报错。

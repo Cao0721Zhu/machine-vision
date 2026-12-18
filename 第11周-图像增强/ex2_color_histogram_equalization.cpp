@@ -38,7 +38,7 @@ Mat equalizeHistColor(const Mat& src)
 
 int main(int argc, char** argv)
 {
-	string imagePath = (argc > 1) ? argv[1] : "D:/1A/dasanshang/1.jpg";
+	string imagePath = (argc > 1) ? argv[1] : "test_normal.jpg";
 
 	Mat src = imread(imagePath, IMREAD_COLOR);
 	if (src.empty())

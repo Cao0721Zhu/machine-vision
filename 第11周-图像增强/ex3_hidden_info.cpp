@@ -45,7 +45,7 @@ Mat gammaTransform_LUT(const Mat& src, double gamma)
 }
 
 // 滑杆回调函数：gamma 放大 100 倍传递（整数），实际值 = value / 100.0
-static int gamma100 = 40;	// 默认 gamma = 0.40（适合暗部提亮）
+static int gamma100 = 25;	// 默认 gamma = 0.25（本图暗部文字提亮的最佳参数）
 static Mat g_src;
 
 static void onGammaTrackbar(int, void*)
@@ -57,7 +57,7 @@ static void onGammaTrackbar(int, void*)
 
 int main(int argc, char** argv)
 {
-	string imagePath = (argc > 1) ? argv[1] : "D:/1A/dasanshang/1.jpg";
+	string imagePath = (argc > 1) ? argv[1] : "test_hidden.jpg";
 
 	g_src = imread(imagePath, IMREAD_COLOR);
 	if (g_src.empty())
@@ -71,7 +71,7 @@ int main(int argc, char** argv)
 	createTrackbar("gamma x100", "gamma矫正-寻找隐藏信息", &gamma100, 300, onGammaTrackbar);
 	onGammaTrackbar(0, 0);	// 初始化显示
 
-	cout << "拖动滑杆调节 gamma（默认0.40）。gamma 越小暗部提亮越明显。" << endl;
+	cout << "拖动滑杆调节 gamma（默认0.25）。gamma 越小暗部提亮越明显。" << endl;
 	cout << "按任意键退出..." << endl;
 	waitKey(0);
 	destroyAllWindows();

@@ -78,7 +78,7 @@ Mat gammaTransform_LUT(const Mat& src, double gamma)
 int main(int argc, char** argv)
 {
 	// 修改为本地图像路径，也可在运行程序时把图片拖到 exe 上
-	string imagePath = (argc > 1) ? argv[1] : "D:/1A/dasanshang/1.jpg";
+	string imagePath = (argc > 1) ? argv[1] : "test_normal.jpg";
 
 	Mat src = imread(imagePath, IMREAD_COLOR);
 	if (src.empty())
